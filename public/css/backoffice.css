@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Re-use sidebar's color palette */
+:root {
+    --bg: #222831;
+    --bg-2: #393e46;
+    --accent: #ffd369;
+    --text: #eeeeee;
+    --muted: #bfc4cc;
+    --hover: #2f3540;
+    --active: #1f6feb25;
+    --radius: 16px;
+}
+
+/* General Layout */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.main-content {
+    padding: 30px;
+    width: 100%;
+}
+
+h1 {
+    color: var(--text);
+    font-weight: 600;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Page Header (Titre + Bouton) */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.06s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add {
+    background-color: var(--accent);
+    color: #111;
+}
+.btn-add:hover {
+    background-color: #e6bc5e;
+    color: #111;
+}
+.btn-add:active {
+    transform: translateY(1px);
+}
+
+/* Table Styling */
+.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.content-table thead tr {
+    background-color: var(--hover);
+    color: var(--text);
+    text-align: left;
+    font-weight: 600;
+}
+
+.content-table th,
+.content-table td {
+    padding: 12px 15px;
+}
+
+.content-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.content-table tbody tr:nth-of-type(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.content-table tbody tr:last-of-type {
+    border-bottom: 2px solid var(--accent);
+}
+
+.content-table tbody tr:hover {
+    background-color: var(--hover);
+}
+
+.content-table .action-links a {
+    margin-right: 15px;
+    font-weight: 600;
+    color: var(--accent);
+}
+.content-table .action-links a:hover {
+    color: var(--text);
+}
+
+/* Form Styling */
+.form-card {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: var(--bg-2);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background-color: var(--bg);
+    color: var(--text);
+    box-sizing: border-box;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(255, 211, 105, 0.25);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: var(--accent);
+    color: #111;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.06s ease;
+}
+
+.btn-submit:hover {
+    background-color: #e6bc5e;
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* Responsive Design */
+@media (max-width: 840px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .content-table th,
+    .content-table td {
+        padding: 8px 10px;
+    }
+}
+/* ============================ */
+/*   Dashboard / Stats Cards    */
+/* ============================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Grille responsive */
+    gap: 25px; /* Espace entre les cartes */
+    margin-top: 2rem;
+}
+
+.stat-card {
+    background-color: var(--bg-2);
+    padding: 25px;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px); /* Effet de lévitation au survol */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--muted); /* Couleur discrète pour le titre */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 3rem; /* Grande taille pour le chiffre */
+    font-weight: 700;
+    color: var(--accent); /* Couleur d'accentuation pour le chiffre */
+}

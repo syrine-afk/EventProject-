@@ -1,0 +1,490 @@
+/* public/css/frontoffice.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Updated color palette to F3E2D4, C5B0CD, 415E72, 17313E */
+  --primary-color: #17313e;
+  --secondary-color: #415e72;
+  --bg-color: #f3e2d4;
+  --card-bg: #ffffff;
+  --text-color: #17313e;
+  --heading-color: #17313e;
+  --border-color: #c5b0cd;
+  --shadow: 0 4px 15px rgba(23, 49, 62, 0.1);
+  --accent-color: #c5b0cd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* --- Barre de Navigation --- */
+.navbar {
+  background-color: var(--card-bg);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(23, 49, 62, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar .brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+}
+.navbar-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.navbar-links a:hover {
+  color: var(--secondary-color);
+}
+/* Style pour le lien de navigation actif */
+.navbar-links a.active {
+  font-weight: bold;
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--secondary-color);
+}
+.navbar .user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.navbar .user-info a {
+  color: white;
+  background-color: var(--accent-color);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+.navbar .user-info a:hover {
+  background-color: #a89bb5;
+}
+
+/* --- Contenu Principal --- */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem;
+}
+
+/* --- Styles pour la Page d'Accueil --- */
+.welcome-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 3rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+  border: 1px solid var(--border-color);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.welcome-title {
+  font-size: 2.2rem;
+  color: var(--heading-color);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.welcome-text {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.stat-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--border-color);
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(23, 49, 62, 0.15);
+}
+.stat-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-size: 1.1rem;
+  color: var(--accent-color);
+}
+.quick-links {
+  text-align: center;
+}
+.btn-main-action {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--secondary-color);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(65, 94, 114, 0.2);
+}
+.btn-main-action:hover {
+  background: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(65, 94, 114, 0.3);
+}
+.btn-main-action svg {
+  vertical-align: middle;
+  margin-right: 0.5rem;
+  width: 20px;
+  height: 20px;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2.5rem;
+  color: var(--heading-color);
+}
+
+.flash-message {
+  padding: 1rem;
+  margin-bottom: 2rem;
+  background-color: rgba(197, 176, 205, 0.2);
+  color: var(--primary-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.event-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--border-color);
+}
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(23, 49, 62, 0.15);
+}
+.event-card-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+.event-card h2 {
+  color: var(--primary-color);
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+}
+.event-card .info {
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.event-card .info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.event-card .info-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+.event-card .description {
+  color: var(--secondary-color);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+.event-card-footer {
+  padding: 1rem 1.5rem;
+  background-color: rgba(243, 226, 212, 0.3);
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+.btn-participate {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.btn-participate:hover {
+  background-color: var(--primary-color);
+}
+.event-full {
+  text-align: center;
+  font-weight: bold;
+  color: var(--accent-color);
+  padding: 0.75rem;
+}
+
+/* --- Styles pour le Formulaire de Participation --- */
+.form-card {
+  max-width: 650px;
+  margin: 2.5rem auto;
+  background: var(--card-bg);
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--secondary-color);
+  border: 1px solid var(--border-color);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.form-title {
+  font-size: 1.8rem;
+  color: var(--heading-color);
+  margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.info-box {
+  background-color: rgba(197, 176, 205, 0.1);
+  border-left: 4px solid var(--accent-color);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: var(--primary-color);
+}
+
+.info-box strong {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  display: block;
+  color: var(--heading-color);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+}
+
+.form-control[readonly] {
+  background-color: rgba(243, 226, 212, 0.5);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.form-actions {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.cancel-link {
+  display: block;
+  margin-top: 1rem;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cancel-link:hover {
+  text-decoration: underline;
+  color: var(--secondary-color);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-container {
+  flex: 1;
+}
+
+.site-footer {
+  background-color: var(--primary-color);
+  color: #ecf0f1;
+  padding: 2.5rem 0;
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-about h5 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: white;
+}
+
+.footer-about p {
+  color: var(--bg-color);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.footer-copyright {
+  text-align: right;
+  color: var(--bg-color);
+}
+
+/* Réactivité pour les petits écrans */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-copyright {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+/* --- Styles pour la barre de recherche --- */
+.search-form {
+    max-width: 500px;
+    margin: 2rem auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--card-bg);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--heading-color);
+    background-color: white;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(197, 176, 205, 0.2);
+}
+
+.search-form button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.search-form button:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
